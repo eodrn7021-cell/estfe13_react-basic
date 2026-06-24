@@ -63,7 +63,7 @@ function App() {
       <MyArticle
         title={_title}
         desc={_desc}
-        difficulty={selectedArticle.difficulty}
+        difficulty={selectedArticle?.difficulty}
         onChangeMode={() => {
           setMode("update");
         }}
@@ -73,14 +73,14 @@ function App() {
   } else if (mode === "create") {
     _article = (
       <CreateArticle
-        onSubmit={(_title, _desc, _difficulty) => {
+        onSubmit={(_title, _desc, difficulty) => {
           const newId = uuidv4();
 
           let _contents = content.concat({
             id: newId,
             title: _title,
             desc: _desc,
-            difficulty: _difficulty,
+            difficulty: difficulty,
           });
           setContent(_contents);
           // setMaxid(newId);
